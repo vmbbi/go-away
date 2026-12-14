@@ -30,7 +30,7 @@ jobs:
           CGO_ENABLED: 0
           GOOS: linux
           GOARCH: amd64
-        run: go build -ldflags="-s -w" -o dist/app .
+        run: go build -ldflags="-s -w" -o dist/app ./cmd/go-away
 
       - name: Upload binary artifact
         uses: actions/upload-artifact@v7
