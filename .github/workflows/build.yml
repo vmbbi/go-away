@@ -1,0 +1,39 @@
+name: Go Build
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v1
+
+      - name: Set up Go
+        uses: actions/setup-go@v7
+        with:
+          # Automatically reads the version from your go.mod file
+          go-version-file: 'go.mod'
+          # Caches Go modules and build cache automatically
+          cache: true
+
+      - name: Run tests
+        run: go test -v ./...
+
+      - name: Build binary
+        env:
+          CGO_ENABLED: 0
+          GOOS: linux
+          GOARCH: amd64
+        run: go build -ldflags="-s -w" -o dist/app .
+
+      - name: Upload binary artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: app-linux-amd64
+          path: dist/app
